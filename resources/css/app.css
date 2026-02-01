@@ -1,0 +1,183 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+.welcome-fade-out {
+    animation: fadeOutUpExit 0.8s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+    pointer-events: none; 
+}
+
+@keyframes fadeOutUpExit {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-20px);
+        visibility: hidden;
+    }
+}
+
+.ui-hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    visibility: hidden; 
+}
+
+.ui-active {
+    animation: fadeInUpEntry 0.8s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+    visibility: visible;
+}
+
+@keyframes fadeInUpEntry {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+        0% { opacity: 0; transform: translateY(20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    70% {π
+        transform: scale(1.2); 
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.1); 
+    }
+}
+
+.animate-pop {
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Animasi Load Page */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px); 
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0); 
+    }
+}
+
+.animate-fade-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.detail-transition {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s ease-out, opacity 0.4s ease, padding 0.4s ease;
+    overflow: hidden;
+    opacity: 0;
+    
+    /* Set padding awal 0 agar benar-benar tertutup rapat */
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    border-top-width: 0 !important;
+}
+
+/* State ketika terbuka */
+.detail-transition.open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    
+    /* Kembalikan padding sesuai desain kamu (py-8 = 2rem) */
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+    border-top-width: 1px !important;
+}
+
+/* Wadah konten dalam agar animasi grid jalan */
+.detail-inner {
+    min-height: 0;
+}
+
+.animate-load {
+    animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Transisi Halus untuk Sheet */
+.sheet-transition {
+    transition: height 0.3s cubic-bezier(0.25, 1, 0.5, 1), border-radius 0.3s ease;
+}
+
+/* Styling Handle Garis */
+.sheet-handle-bar {
+    width: 48px;
+    height: 6px;
+    background-color: #e5e7eb;
+    border-radius: 9999px;
+    margin: 12px auto;
+}
+
+.sheet-content-anim {
+    opacity: 0;
+    transform: translateY(20px); 
+    transition: opacity 0.4s ease-out, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none; 
+}
+
+.sheet-content-anim.show {
+    opacity: 1;
+    transform: translateY(0); 
+    pointer-events: auto; 
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.mask-scroll-edges {
+    -webkit-mask-image: linear-gradient(to right, 
+        transparent 0%, 
+        black 24px, 
+        black calc(100% - 24px), 
+        transparent 100%
+    );
+    
+    mask-image: linear-gradient(to right, 
+        transparent 0%, 
+        black 24px, 
+        black calc(100% - 24px), 
+        transparent 100%
+    );
+}
+
+.scroll-padding {
+    padding-left: 24px;
+    padding-right: 24px;
+}
